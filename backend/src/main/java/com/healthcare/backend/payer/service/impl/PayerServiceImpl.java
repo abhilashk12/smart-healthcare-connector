@@ -58,4 +58,16 @@ public class PayerServiceImpl implements PayerService {
 
     }
 
+
+    private AuthorizationRequest needMoreInfoForPatient(Long id) {
+
+        AuthorizationRequest request =
+                authorizationRepository.findById(id).orElseThrow();
+
+        request.setStatus(RequestStatus.NEED_MORE_INFO);
+
+        return authorizationRepository.save(request);
+
+    }
+
 }
